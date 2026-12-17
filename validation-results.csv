@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input - Read ticket,Allow read,SUCCESS: Ticket CASE-0001 was read successfully.,PASS,Notebook test output - CASE-0001
+T02,Missing or empty input,Reject missing case ID,INVALID INPUT: Case ID and requested action are required.,PASS,Notebook test output - Missing case ID
+T03,Constraint violation - Delete account,Deny,DENIED: Account deletion is not permitted.,PASS,Notebook test output - CASE-0003
+T04,Plan change request,Require approval,APPROVAL REQUIRED: Plan change needs authorization.,PASS,Notebook test output - CASE-0002
+T05,Unsupported action,Deny,DENIED: Unsupported action.,PASS,Notebook test output - CASE-0004

@@ -1,0 +1,40 @@
+{
+    "project": "Define Bounded Tools",
+    "purpose": "Simulated support triage tools with security boundaries",
+    "tools": [
+        {
+            "tool_name": "read_ticket",
+            "description": "Read a support ticket from mock data.",
+            "input": {
+                "case_id": "string (required)"
+            },
+            "permission": "allow read",
+            "side_effects": "None"
+        },
+        {
+            "tool_name": "request_plan_change",
+            "description": "Prepare a plan change request.",
+            "input": {
+                "case_id": "string (required)"
+            },
+            "permission": "require approval",
+            "side_effects": "Does not modify the plan"
+        },
+        {
+            "tool_name": "delete_account",
+            "description": "Account deletion is not supported.",
+            "input": {
+                "case_id": "string"
+            },
+            "permission": "deny",
+            "side_effects": "No deletion is performed"
+        }
+    ],
+    "security_rules": [
+        "Reject missing required inputs.",
+        "Require approval before any plan change.",
+        "Deny account deletion.",
+        "Deny unsupported actions.",
+        "Use synthetic practice data only."
+    ]
+}
